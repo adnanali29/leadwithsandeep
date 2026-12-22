@@ -2,362 +2,430 @@
 
 import React from "react";
 import {
-  Compass,
-  Check,
-  AlertCircle,
-  Eye,
-  Clock,
-  UserX,
-  Brain,
-  ArrowRight,
+  AlarmClock,
+  BatteryLow,
+  CalendarClock,
+  ClipboardCheck,
+  CloudOff,
+  DoorOpen,
+  Hourglass,
+  Link2,
+  ListChecks,
+  Lock,
+  MessageCircleOff,
+  Milestone,
+  ShieldAlert,
+  Signpost,
+  Stamp,
+  VolumeX,
+  Wrench,
 } from "lucide-react";
 import { PageId } from "../Navbar";
+import Scene, { StageScene } from "../Scene";
+import {
+  ClockSpot,
+  Hills,
+  HubSpot,
+  LanternSpot,
+  SideGround,
+  TalkSpot,
+  WalkSpot,
+} from "../Spots";
 
 interface HomeViewProps {
   onNavigate: (page: PageId) => void;
 }
 
+const SITUATIONS = [
+  {
+    icon: ClipboardCheck,
+    text: "You delegate, but find yourself checking and following up.",
+  },
+  {
+    icon: Stamp,
+    text: "Decisions wait for your approval, even when others could take them.",
+  },
+  {
+    icon: Signpost,
+    text: "You want people to show initiative, but often have to tell them what to do.",
+  },
+  {
+    icon: CalendarClock,
+    text: "You spend more time resolving day-to-day issues and less time thinking about the future.",
+  },
+  {
+    icon: Link2,
+    text: "You may be working harder than ever, yet the business still feels dependent on you.",
+  },
+];
+
+const TEAM_SIDE = [
+  {
+    icon: Hourglass,
+    text: "They may hesitate before making a decision.",
+  },
+  {
+    icon: MessageCircleOff,
+    text: "They may avoid raising a concern or disagreeing with you.",
+  },
+  {
+    icon: ListChecks,
+    text: "They may wait for instructions rather than take initiative.",
+  },
+  {
+    icon: Milestone,
+    text: "They may be unsure what they can decide independently.",
+  },
+  {
+    icon: ShieldAlert,
+    text: "They may feel that mistakes are not safe to discuss.",
+  },
+];
+
+const COSTS = [
+  {
+    icon: Wrench,
+    text: "Founder time spent checking, chasing, correcting and resolving issues.",
+  },
+  {
+    icon: AlarmClock,
+    text: "Decisions and projects delayed while people wait for approval.",
+  },
+  {
+    icon: CloudOff,
+    text: "Opportunities that are not acted on because nobody feels able to take the next step.",
+  },
+  {
+    icon: DoorOpen,
+    text: "Hiring, onboarding and lost productivity when people leave.",
+  },
+  {
+    icon: VolumeX,
+    text: "Meetings where people stay silent rather than raise a concern or offer an idea.",
+  },
+  {
+    icon: Lock,
+    text: "Skills and capability that are not fully used because people have limited room to decide.",
+  },
+  {
+    icon: BatteryLow,
+    text: "The founder’s reduced time and energy for strategy, customers and growth.",
+  },
+];
+
+const ACE = [
+  {
+    name: "Awareness",
+    text: "Understand your leadership behaviour, the experience of your team and the situations where trust or ownership may be affected.",
+  },
+  {
+    name: "Commitment",
+    text: "Choose the behaviours that matter most and decide what you are willing to practise differently.",
+  },
+  {
+    name: "Evolve",
+    text: "Apply the changes in everyday work, reflect on what happens and use feedback to keep improving.",
+  },
+];
+
 export default function HomeView({ onNavigate }: HomeViewProps) {
   return (
-    <section id="view-home" className="page-view active">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32 bg-gradient-to-b from-brand-50/60 to-surface-bg">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center space-x-2 bg-brand-100 text-brand-900 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-8 border border-brand-200">
-            <span className="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
-            <span>For Early-Stage Founders Ready to Scale Beyond 0 &rarr; 1</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-serif font-bold text-ink-900 leading-[1.18] tracking-tight mb-8 max-w-4xl mx-auto">
-            I help founders see what their team sees — so you lead for{" "}
-            <span className="italic font-normal text-accent-600 underline decoration-brand-200 decoration-wavy underline-offset-8">
-              real ownership
-            </span>
-            , not just compliance.
+    <section id="view-home">
+      <div className="sky">
+        <div className="wrap hero-text" data-intro="">
+          <h1 className="h1">
+            Your business has grown. Has your leadership grown with it?
           </h1>
-
-          <p className="text-lg sm:text-xl text-ink-700 max-w-2xl mx-auto font-normal leading-relaxed mb-10">
-            You&apos;re paying handsome compensation and hiring talented people, yet
-            you&apos;re still firefighting every operational detail. You can&apos;t scale
-            when you&apos;re doing everyone&apos;s thinking.
+          <p className="lead strong">
+            I help early-stage founders see what their team sees—so they can
+            lead in a way that earns real ownership, not just compliance.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <p className="lead">
+            As your business grows, you cannot remain involved in every
+            decision, task and problem. The next stage calls for a different way
+            of leading—one that builds trust, clarity and ownership across the
+            team.
+          </p>
+          <div className="btns center">
             <button
               type="button"
-              onClick={() => onNavigate("audit")}
-              className="w-full sm:w-auto bg-brand-800 hover:bg-brand-900 text-white font-semibold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center space-x-3"
+              className="btn btn-ink"
+              onClick={() => onNavigate("reflection")}
             >
-              <Compass className="w-5 h-5 text-accent-400" />
-              <span>Examine The Invisible Gap</span>
+              Take the 3-minute Founder Leadership Reflection
             </button>
             <button
               type="button"
+              className="btn btn-white"
               onClick={() => onNavigate("contact")}
-              className="w-full sm:w-auto bg-surface-subtle hover:bg-brand-100 text-ink-900 font-semibold px-7 py-4 rounded-xl border border-surface-border transition-all duration-200"
             >
-              Book an Exploratory Dialogue
+              Let’s have a conversation
             </button>
           </div>
-
-          {/* Grounding Micro-statement */}
-          <div className="mt-12 flex items-center justify-center space-x-6 text-xs text-ink-500 font-medium flex-wrap gap-y-2">
-            <span className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-accent-600" /> No corporate jargon
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-accent-600" /> No generic motivation lectures
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-accent-600" /> Inside-out behavioural shift
-            </span>
-          </div>
+        </div>
+        <div className="hero-scene">
+          <Scene />
         </div>
       </div>
 
-      {/* The Core Dilemma: Side-by-Side Reality Check */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold tracking-widest uppercase text-accent-600">
-            The Invisible Disconnect
-          </span>
-          <h2 className="text-3xl font-serif font-bold text-ink-900 mt-2">
-            Why Your Company Stalls After Early Traction
-          </h2>
-          <p className="text-ink-700 text-base mt-3">
-            When you were 5 people, passion bridged every gap. At 20, 50, or 100 people,{" "}
-            <strong className="text-ink-900 font-medium">how you are experienced</strong>{" "}
-            determines whether people own their outcomes or wait for orders.
+      <div className="wrap sec split middle">
+        <HubSpot />
+        <div className="stack">
+          <h2 className="h2">The situation many founders recognise</h2>
+          <p className="lead">
+            You started with a small team. Everyone was close to the work,
+            decisions happened quickly and shared passion helped move things
+            forward.
           </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {/* Column 1: Founder Experience */}
-          <div className="bg-surface-card border border-surface-border rounded-2xl p-8 relative flex flex-col justify-between shadow-sm">
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-surface-border mb-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-800">
-                  What You Experience As Founder
-                </span>
-                <span className="bg-surface-subtle text-ink-700 text-xs px-2.5 py-1 rounded-md font-medium">
-                  The Frustration
-                </span>
-              </div>
-              <ul className="space-y-4">
-                <li className="flex items-start space-x-3 text-sm text-ink-700">
-                  <div className="p-1 bg-red-100 text-red-600 rounded mt-0.5">
-                    <AlertCircle className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Complete lack of self-drive:</strong> Decisions wait on
-                    your desk even though you hired experienced leaders.
-                  </span>
-                </li>
-                <li className="flex items-start space-x-3 text-sm text-ink-700">
-                  <div className="p-1 bg-red-100 text-red-600 rounded mt-0.5">
-                    <AlertCircle className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Micro-involvement trap:</strong> Despite offering top-tier
-                    packages, you find yourself rewriting emails, pitches, and sheets.
-                  </span>
-                </li>
-                <li className="flex items-start space-x-3 text-sm text-ink-700">
-                  <div className="p-1 bg-red-100 text-red-600 rounded mt-0.5">
-                    <AlertCircle className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Zero strategic headspace:</strong> You spend 80% of your
-                    calendar firefighting operational glitches rather than future
-                    expansion.
-                  </span>
-                </li>
-                <li className="flex items-start space-x-3 text-sm text-ink-700">
-                  <div className="p-1 bg-red-100 text-red-600 rounded mt-0.5">
-                    <AlertCircle className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Silence in group meetings:</strong> You ask for new
-                    ideas, and you get respectful nods, followed by deafening
-                    compliance.
-                  </span>
-                </li>
-              </ul>
-            </div>
-            <div className="mt-8 pt-4 border-t border-surface-border text-xs text-ink-500 italic">
-              Common false diagnosis: &ldquo;I need to hire senior people or run a
-              weekend team-building camp.&rdquo;
-            </div>
-          </div>
-
-          {/* Column 2: Team Experience */}
-          <div className="bg-brand-900 text-white rounded-2xl p-8 relative flex flex-col justify-between shadow-xl">
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-brand-800 mb-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-accent-400">
-                  What Your Team Actually Feels
-                </span>
-                <span className="bg-brand-800 text-brand-200 text-xs px-2.5 py-1 rounded-md font-medium">
-                  The Silent Reality
-                </span>
-              </div>
-              <ul className="space-y-4">
-                <li className="flex items-start space-x-3 text-sm text-brand-100">
-                  <div className="p-1 bg-brand-800 text-accent-400 rounded mt-0.5">
-                    <Eye className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Fear of making mistakes:</strong> If trying something
-                    novel risks public criticism or second-guessing, playing it safe is
-                    survival.
-                  </span>
-                </li>
-                <li className="flex items-start space-x-3 text-sm text-brand-100">
-                  <div className="p-1 bg-brand-800 text-accent-400 rounded mt-0.5">
-                    <Eye className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Psychological withdrawal:</strong> &ldquo;Why bother
-                    spending weekend thinking of a strategy when the founder will
-                    discard it anyway?&rdquo;
-                  </span>
-                </li>
-                <li className="flex items-start space-x-3 text-sm text-brand-100">
-                  <div className="p-1 bg-brand-800 text-accent-400 rounded mt-0.5">
-                    <Eye className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Burnout from unpredictability:</strong> The energy is
-                    consumed guessing the founder&apos;s mood rather than serving the
-                    customer.
-                  </span>
-                </li>
-                <li className="flex items-start space-x-3 text-sm text-brand-100">
-                  <div className="p-1 bg-brand-800 text-accent-400 rounded mt-0.5">
-                    <Eye className="w-4 h-4" />
-                  </div>
-                  <span>
-                    <strong>Compliance over ownership:</strong> Doing exactly what was
-                    asked to avoid blame, rather than doing what the business needs.
-                  </span>
-                </li>
-              </ul>
-            </div>
-            <div className="mt-8 pt-4 border-t border-brand-800 text-xs text-brand-200/80 italic">
-              The invisible gap between founder intent and team impact is where trust drains.
-            </div>
-          </div>
-        </div>
-
-        {/* Sandeep's Root Truth Statement */}
-        <div className="mt-12 bg-surface-card border border-surface-border rounded-xl p-8 max-w-4xl mx-auto text-center shadow-sm">
-          <p className="text-lg md:text-xl font-serif text-ink-900 leading-relaxed">
-            &ldquo;The invisible bond holding the founder and the company together
-            isn&apos;t your equity, compensation structure, or OKR software.{" "}
-            <strong className="text-accent-600">It is Trust.</strong> When leaders
-            double-down on control, people retreat into compliance. You cannot scale a
-            venture on compliance.&rdquo;
+          <p className="lead">
+            Now the business is growing. More people are joining. You cannot be
+            involved in everything, but too many things still come back to you.
           </p>
-          <div className="mt-4 text-xs tracking-wider uppercase font-semibold text-accent-600">
-            — Sandeep | Leadership Architecture
-          </div>
         </div>
       </div>
 
-      {/* The Real Story Section: The Managing Director's Confession */}
-      <div className="bg-surface-subtle border-y border-surface-border py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="editorial-quote pl-4 sm:pl-8">
-            <span className="text-xs uppercase tracking-widest text-accent-600 font-bold block mb-2">
-              A Moment of Realization
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-ink-900 mb-6">
-              &ldquo;I have tried the best Ivy League programs and top coaches. Nothing changed.&rdquo;
-            </h3>
-            <p className="text-ink-700 text-base leading-relaxed mb-4">
-              Years ago, I was sitting across from the Managing Director of a large,
-              growing enterprise. He was visibly exhausted. He admitted that over the
-              years, his firm had sponsored executive leadership courses, hired renowned
-              motivational speakers, and put executives through certifications. Yet
-              his managers remained hesitant, friction stayed high, and he was still
-              carrying the mental burden of every unit alone.
+      <div className="halves">
+        <div className="field field-sky">
+          <div className="half-in stack">
+            <h3 className="h3">What you may notice</h3>
+            <ul className="rows">
+              {SITUATIONS.map(({ icon: Icon, text }) => (
+                <li key={text} className="row">
+                  <span className="chip">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <SideGround side="founder" />
+        </div>
+        <div className="field field-ink">
+          <div className="half-in stack">
+            <h3 className="h3">The other side of the same environment</h3>
+            <p className="copy soft-on-dark">
+              You may see yourself as involved, committed and demanding because
+              you care about the business and its standards. Your team may
+              experience some of the same behaviours differently.
             </p>
-            <p className="text-ink-700 text-base leading-relaxed mb-6">
-              That conversation permanently clarified my mission. The problem
-              isn&apos;t that founders lack intellect or desire. The problem is that{" "}
-              <span className="font-semibold text-ink-900">
-                leadership behavior is treated as an academic badge or an external HR
-                deliverable
+            <ul className="rows">
+              {TEAM_SIDE.map(({ icon: Icon, text }) => (
+                <li key={text} className="row-dark">
+                  <span className="chip">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <SideGround side="team" />
+        </div>
+      </div>
+
+      <div className="wrap sec split">
+        <p className="lead strong">
+          This does not mean the founder is always wrong or the team is always
+          right. It means there may be a gap worth understanding.
+        </p>
+        <p className="lead">
+          If some of this sounds familiar, it may be time to look not only at
+          what your team is doing, but also at how the team experiences your
+          leadership.
+        </p>
+      </div>
+
+      <Hills from="#ffffff" mid="#c0e4e0" to="#f8e2b9" trees />
+      <div className="field-dawn">
+        <div className="wrap sec sec-tight split middle">
+          <TalkSpot />
+          <div className="stack">
+            <h2 className="kicker">The invisible gap</h2>
+            <p className="statement">
+              The gap between your intention and your team’s experience can
+              affect trust—and trust influences whether people simply comply or
+              genuinely take ownership.
+            </p>
+            <p className="lead">
+              The way a founder listens, communicates, responds under pressure,
+              follows through, gives feedback and handles mistakes shapes the
+              working environment. These everyday behaviours can make it
+              easier—or harder—for people to speak up, take initiative and be
+              accountable.
+            </p>
+          </div>
+        </div>
+      </div>
+      <Hills from="#f8e2b9" mid="#f0cd8c" to="#ffffff" flip />
+
+      <div className="wrap sec sec-tight">
+        <div className="split">
+          <h2 className="h2">
+            The invisible cost of the current way of working
+          </h2>
+          <div className="stack">
+            <p className="lead">
+              The cost is not always visible in a financial statement. It can
+              show up in small, repeated delays and in the founder’s time and
+              attention being consumed by work that could be owned elsewhere.
+            </p>
+            <p className="copy soft">
+              These costs may have several causes. Making them visible is a
+              practical place to start a conversation.
+            </p>
+            <button
+              type="button"
+              className="link"
+              onClick={() => onNavigate("reflection")}
+            >
+              Explore it using your own estimates
+            </button>
+          </div>
+        </div>
+        <ul className="cells">
+          {COSTS.map(({ icon: Icon, text }) => (
+            <li key={text} className="cell">
+              <span className="chip">
+                <Icon aria-hidden="true" />
               </span>
-              , instead of an intimate, inside-out muscle practiced under real
-              operational fire.
+              <p>{text}</p>
+            </li>
+          ))}
+          <li className="cell-art" aria-hidden="true">
+            <ClockSpot />
+          </li>
+        </ul>
+      </div>
+
+      <Hills from="#ffffff" mid="#c0e4e0" to="#def3f1" />
+      <div className="field-sky">
+        <div className="wrap sec sec-tight split">
+          <div className="stack">
+            <h2 className="h2">Why the usual responses may not be enough</h2>
+            <p className="copy">
+              When ownership is missing, it is natural to try more controls,
+              closer monitoring, tighter approvals, pressure or even replacing
+              people. Sometimes a change in roles or capability is necessary.
+              But if the underlying working environment does not change, the
+              same patterns can continue with new people.
             </p>
-            <div className="flex items-center space-x-4 pt-4 border-t border-surface-border">
-              <div className="w-12 h-12 rounded-full bg-brand-800 flex items-center justify-center text-white font-serif font-bold text-lg">
-                SK
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-ink-900">Sandeep</h4>
-                <p className="text-xs text-ink-500">
-                  20 Years Corporate Leadership across Hierarchies &amp; Geographies
-                </p>
-              </div>
-            </div>
+            <p className="copy">
+              A leadership programme also needs to be connected to the founder’s
+              actual situation. Generic advice or a one-off workshop may not
+              help someone change what they do in the middle of a difficult
+              conversation, a missed deadline or a high-pressure decision.
+            </p>
+          </div>
+          <div className="stack">
+            <LanternSpot />
+            <h2 className="h2">Where change begins</h2>
+            <p className="strong">
+              The starting point is not blame. It is awareness.
+            </p>
+            <p className="copy">
+              Understanding how your behaviour is experienced by others can help
+              you see what is working, where there may be a gap and what is
+              worth changing. From there, you can practise a different way of
+              leading—one situation at a time.
+            </p>
           </div>
         </div>
       </div>
 
-      {/* The Cost of Inaction: Financial & Operational */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-800">
-            The Balance Sheet Reality
-          </span>
-          <h2 className="text-3xl font-serif font-bold text-ink-900 mt-2">
-            The Hidden Financial Tax of Toxic Friction
+      <Hills from="#def3f1" mid="#5bb8b0" to="#023055" trees flip />
+      <div className="field-ink">
+        <div className="wrap sec sec-tight">
+          <div className="split">
+            <h2 className="h2">The ACE approach</h2>
+            <p className="lead soft-on-dark">
+              A practical, time-bound coaching journey built around three
+              stages.
+            </p>
+          </div>
+          <ol
+            className="stages"
+            style={{ marginBlock: "clamp(40px, 5vw, 72px)" }}
+          >
+            {ACE.map(({ name, text }, i) => (
+              <li key={name} className="stage">
+                <StageScene stage={i as 0 | 1 | 2} />
+                <h3 className="h3">{name}</h3>
+                <p className="copy soft-on-dark">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="stack">
+            <p className="copy soft-on-dark">
+              The work may include a founder reflection, selected feedback from
+              team members, individual coaching conversations and practical
+              actions between sessions. The exact scope is agreed after an
+              initial conversation.
+            </p>
+            <button
+              type="button"
+              className="link"
+              onClick={() => onNavigate("framework")}
+            >
+              More about the ACE approach
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <Hills from="#023055" mid="#0a4a68" to="#ffffff" />
+      <div className="wrap sec sec-tight split middle">
+        <WalkSpot />
+        <div className="stack">
+          <h2 className="h2">About Sandeep</h2>
+          <p className="lead">
+            I have spent two decades working across industries and geographies,
+            closely observing and working with senior leaders and teams. That
+            experience has shown me how much a leader’s everyday behaviour can
+            influence the way people work together and deliver.
+          </p>
+          <button
+            type="button"
+            className="link"
+            onClick={() => onNavigate("about")}
+          >
+            Read more about Sandeep
+          </button>
+        </div>
+      </div>
+
+      <div className="sky">
+        <div className="wrap hero-text">
+          <h2 className="h2">
+            You do not have to figure this out on your own. Start by
+            understanding what may be happening in your team.
           </h2>
-          <p className="text-ink-700 text-sm sm:text-base mt-2">
-            Most leaders label culture as a &ldquo;soft skill.&rdquo; But the
-            downstream consequences manifest as hard financial line items that cripple
-            unit economics.
+          <p className="lead">
+            Take the short Founder Leadership Reflection or book an exploratory
+            conversation to discuss the challenges you are facing as your
+            business grows.
           </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="bg-surface-card p-6 rounded-xl border border-surface-border hover:border-accent-500 transition-colors shadow-sm">
-            <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-accent-600 mb-4">
-              <Clock className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-ink-900 text-base mb-2">
-              Paralyzed Decision Velocity
-            </h4>
-            <p className="text-xs text-ink-700 leading-relaxed">
-              When mid-tier managers fear mistakes, every strategic call waits for
-              founder sign-off. Market opportunities expire while memos bounce
-              through bureaucratic loops.
-            </p>
-          </div>
-
-          <div className="bg-surface-card p-6 rounded-xl border border-surface-border hover:border-accent-500 transition-colors shadow-sm">
-            <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-accent-600 mb-4">
-              <UserX className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-ink-900 text-base mb-2">
-              High Cost of Talent Churn
-            </h4>
-            <p className="text-xs text-ink-700 leading-relaxed">
-              Replacing a key engineering lead or revenue driver costs 1.5x–2x their
-              annual package in recruitment, onboarding downtime, and lost context.
-            </p>
-          </div>
-
-          <div className="bg-surface-card p-6 rounded-xl border border-surface-border hover:border-accent-500 transition-colors shadow-sm">
-            <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-accent-600 mb-4">
-              <Brain className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-ink-900 text-base mb-2">
-              Founder Mental Insolvency
-            </h4>
-            <p className="text-xs text-ink-700 leading-relaxed">
-              When you are the bottleneck for every solution, your mental energy for
-              capital raising, visionary partnerships, and strategic pivots evaporates.
-            </p>
+          <div className="btns center">
+            <button
+              type="button"
+              className="btn btn-ink"
+              onClick={() => onNavigate("reflection")}
+            >
+              Take the reflection
+            </button>
+            <button
+              type="button"
+              className="btn btn-white"
+              onClick={() => onNavigate("contact")}
+            >
+              Book a conversation
+            </button>
           </div>
         </div>
-
-        <div className="mt-12 text-center">
-          <button
-            type="button"
-            onClick={() => onNavigate("audit")}
-            className="inline-flex items-center space-x-2 text-sm font-semibold text-brand-800 hover:text-accent-600 transition-colors"
-          >
-            <span>Calculate what friction might be costing your company</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Founder Quote & CTA Banner */}
-      <div className="bg-brand-900 text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h3 className="text-2xl sm:text-3xl font-serif font-bold mb-4">
-            &ldquo;The only place to start the change is self. Inside out.&rdquo;
-          </h3>
-          <p className="text-brand-100/80 text-sm sm:text-base max-w-xl mx-auto mb-8 font-light">
-            Not more controls. Not more micromanagement. Not churning people. A 1-on-1
-            confidential partnership designed for self-aware founders ready to build
-            genuine trust architecture.
-          </p>
-          <button
-            type="button"
-            onClick={() => onNavigate("framework")}
-            className="bg-accent-600 hover:bg-accent-700 text-white font-semibold px-8 py-3.5 rounded-full text-sm transition-all shadow-md"
-          >
-            Explore The ACE Framework
-          </button>
+        <div className="hero-scene">
+          <Scene variant="together" />
         </div>
       </div>
     </section>
   );
 }
-

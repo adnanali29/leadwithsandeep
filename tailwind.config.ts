@@ -9,8 +9,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "sans-serif"],
-        serif: ['"Playfair Display"', "serif"],
+        sans: ["Figtree", "sans-serif"],
+        serif: ['"Familjen Grotesk"', "sans-serif"],
       },
       colors: {
         // Dynamic Theme Tokens using CSS Variables
