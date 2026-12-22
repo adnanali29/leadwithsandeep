@@ -1,44 +1,49 @@
-# LeadWithSandeep — Next.js Application
+# leadwithsandeep
 
-A high-fidelity Next.js conversion of the **LeadWithSandeep** executive advisory website.
+Website for leadwithsandeep: leadership coaching for early-stage founders.
 
 ## Features
 
 - **Framework**: Next.js 15 (App Router) + React 19 + TypeScript
-- **Styling**: Tailwind CSS with custom CSS variables matching executive design tokens
-- **Dynamic Themes**:
-  - `navy-cognac`: Executive Midnight Navy & Warm Cognac / Amber (Default)
-  - `charcoal-terracotta`: Minimalist Warm Charcoal & Terracotta
-  - `royal-bronze`: Deep Royal Indigo & Gold Bronze
-  - Persisted via `localStorage` with real-time palette switcher in the top announcement bar
-- **Audio Feedback**: Subtle Web Audio API tone synthesis on navigation, palette switches, and form actions
-- **Typography**: Google Fonts (*Playfair Display* & *Plus Jakarta Sans*)
+- **Styling**: Tailwind CSS with CSS variables taken from the logo colours
+- **Design**: one palette and fluid type, defined in `app/globals.css`; the landscape illustrations are SVG, drawn in `components/Scene.tsx` and `components/Spots.tsx`
+- **Motion**: CSS keyframes in `app/globals.css` plus scroll entrances in `lib/useMotion.ts`; both respect "reduce motion"
+- **Audio Feedback**: Subtle Web Audio API tone synthesis on navigation and form actions
+- **Typography**: Google Fonts (*Familjen Grotesk* & *Figtree*)
 - **Icons**: Lucide React
 - **Interactive Tools**:
-  - **Founder Mirror Diagnostic**: 60-second quiz assessing leadership safety and blind spots with tailored scoring logic and recommendation cards
-  - **Friction Cost Calculator**: Real-time slider and inputs quantifying annual organizational hesitation tax
-  - **Confidential Contact Form**: State-managed submission with success notification and reset options
+  - **Working Environment Reflection**: seven questions, one at a time, with three possible results. Questions, routing rule and result copy live in `lib/reflection.ts`. No score is shown.
+  - **Cost estimate**: optional, built only from the founder's own numbers
+  - **Contact form**: requires consent; reflection answers are attached only if the visitor ticks the box
+
+## Contact submissions
+
+`app/api/contact/route.ts` appends enquiries to `data/submissions.jsonl` (git-ignored, readable only by the account running the server). Nothing is emailed. Connect a private database or form service before deploying: hosts without a writable disk, such as Vercel, will show visitors an error instead of saving.
 
 ## Project Structure
 
 ```
 ├── app/
-│   ├── globals.css          # Theme tokens, custom scrollbars, typography styles
-│   ├── layout.tsx           # Root layout with Google Fonts preconnect & ThemeProvider
+│   ├── globals.css          # Colours, type and layout classes
+│   ├── layout.tsx           # Root layout with Google Fonts preconnect
 │   └── page.tsx             # Interactive multi-view container with URL hash sync
 ├── components/
-│   ├── AnnouncementBar.tsx  # Top ribbon with live theme switcher
+│   ├── Scene.tsx            # Landscape illustration for headers and closings
+│   ├── Spots.tsx            # Section illustrations and hill-shaped edges
+│   ├── PageHead.tsx         # Header band for inner pages
+│   ├── AnnouncementBar.tsx  # Positioning line above the header
 │   ├── Navbar.tsx           # Responsive navigation header with mobile drawer
-│   ├── Footer.tsx           # Executive footer with navigation & core thesis
+│   ├── Footer.tsx           # Footer with logo and navigation
 │   └── views/
-│       ├── HomeView.tsx     # The Invisible Gap, founder dilemma & client story
-│       ├── FrameworkView.tsx# The ACE Framework (Awareness, Commitment, Evolve)
-│       ├── AuditView.tsx    # Founder Mirror quiz & Friction Cost calculator
-│       ├── AboutView.tsx    # Sandeep's 20-year corporate background & fit criteria
-│       └── ContactView.tsx  # Confidential inquiry form & direct contact channels
+│       ├── HomeView.tsx     # Landing page narrative
+│       ├── FrameworkView.tsx# The ACE approach (Awareness, Commitment, Evolve)
+│       ├── ReflectionView.tsx # Reflection & cost estimate
+│       ├── AboutView.tsx    # Background, point of view & who Sandeep works with
+│       └── ContactView.tsx  # Contact form & direct contact channels
 ├── lib/
-│   ├── sound.ts             # Web Audio API sound generator
-│   └── theme.tsx            # Theme provider and local storage synchronization
+│   ├── reflection.ts        # Questions, routing rule & result copy
+│   ├── useMotion.ts         # Scroll entrances
+│   └── sound.ts             # Web Audio API sound generator
 ├── tailwind.config.ts       # Tailwind design tokens & font definitions
 └── next.config.mjs          # Next.js configuration
 ```
